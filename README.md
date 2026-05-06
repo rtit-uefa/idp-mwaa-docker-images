@@ -9,6 +9,9 @@ The goals are :
 - 1. Merge the pruned fork in the initial repo to preserve history. We continue to run Airflow and develop / version / deploy our DAG te initial idp-mwaa-data repo, all legacy mwaa-local-runner will be removed. 
 - 2. Keep the fork as is, bind it to local DAGs, plugins and requirements. Remove all legacy mwaa-local-runner, initial repo is used ONLY to develop / version and deploy our DAG. Airflow is not run from there, we run Airflow from this fork.
 
+**Rolf's opinion :**
+Mix of both. No merge of the new repo into the legacy one. No fork of the new repo either. We stay on the official amazon repo, and we clean the old repo from any local-runner related files (and we document the development process).
+
 ## aws-mwaa-docker-images
 
 ## Overview

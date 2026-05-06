@@ -1,1 +1,22 @@
-# Add your requirements here
+apache-airflow-providers-amazon
+apache-airflow-providers-snowflake
+snowflake-connector-python
+apache-airflow-providers-dbt-cloud
+apache-airflow-providers-github
+apache-airflow-providers-google
+apache-airflow-providers-mysql
+apache-airflow-providers-slack
+apache-airflow-providers-microsoft-azure
+apache-airflow-providers-microsoft-mssql
+apache-airflow-providers-oracle
+apache-airflow-providers-datadog
+apache-airflow-providers-sftp
+openpyxl
+google-analytics-data
+openlineage-airflow
+cx_Oracle
+tableauserverclient
+astronomer-cosmos
+dbt-core
+dbt-snowflake
+castor-extractor

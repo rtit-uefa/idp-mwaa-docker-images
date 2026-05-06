@@ -1,3 +1,14 @@
+## Disclaimer
+Forked by [rtit-uefa](https://github.com/rtit-uefa) in order to prepare the migration from **aws-mwaa-local-runner** (_legacy, but still in use_) to `aws-mwaa-docker-images` (_current repo_). 
+
+The goals are : 
+
+- Prune the fork to keep only what matters for use (e.g. images/airflow/2.10.1 and images/airflow/3.0.6)
+- Customize the bootstrap scripts to fit our needs (idp specific variables and connections).
+- Evaluating the options : 
+- 1. Merge the pruned fork in the initial repo to preserve history. We continue to run Airflow and develop / version / deploy our DAG te initial idp-mwaa-data repo, all legacy mwaa-local-runner will be removed. 
+- 2. Keep the fork as is, bind it to local DAGs, plugins and requirements. Remove all legacy mwaa-local-runner, initial repo is used ONLY to develop / version and deploy our DAG. Airflow is not run from there, we run Airflow from this fork.
+
 ## aws-mwaa-docker-images
 
 ## Overview
@@ -25,15 +36,27 @@ To experiment with the image using a vanilla Docker setup, follow these steps:
    package, execute the following command:
 
 ```
+############### For native Linux/macOS: ###############
+
 # Create venvs for all Airflow versions
 python3 create_venvs.py --target <development | production>
 
 # Or create venv for a specific version only
 python3 create_venvs.py --target <development | production> --version 3.0.6
+
+######### For Windows running Ubuntu via WSL: ##########
+
+# Find the project
+cd /mnt/c/<your>/<path>/<to>/idp-mwaa-docker-images
+
+# API updates + python3.12-venv ()
+sudo apt-get update & sudo apt-get upgrade & apt install python3.12-venv
+
+python3 create_venvs.py --target development --version 2.10.1 --recreate
 ```
 
-3. Build a supported Airflow version Docker image
-   - `cd <amazon-mwaa-docker-images path>/images/airflow/2.9.2`
+3. Build a supported Airflow version Docker image (you should already be in `<your>/<path>/<to>/idp-mwaa-docker-images`)
+   - `cd /images/airflow/2.10.1`
    - Update `run.sh` file with your account ID, environment name and account credentials, api-server URL 
    - (`http://host_name:8080`). The permissions associated
    with the provided credentials will be assigned to the Airflow components that would be started with the next step. 
